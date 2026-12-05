@@ -6,26 +6,68 @@
 <title>Start Strong at Home</title>
 <meta name="description" content="A simple 4-week home workout plan for beginners. No gym, no equipment.">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#F6F1E7;color:#2F3B2F;line-height:1.6}
-header{background:#A8C5A0;padding:40px 20px;text-align:center}
-header h1{margin:0;font-size:2.2rem}
-main{max-width:800px;margin:auto;padding:20px}
-.card{background:#fff;border-radius:16px;padding:20px;margin:20px 0;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.card img{width:100%;border-radius:12px;margin-bottom:12px}
-h2{color:#4E7A4B}
-footer{text-align:center;padding:20px;font-size:.9rem;color:#6B6B6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#EEEAF6;color:#1F1B2E;line-height:1.6}
+.wrap{max-width:1000px;margin:24px auto;background:#fff;border-radius:28px;padding:24px;box-shadow:0 10px 40px rgba(90,60,160,.12)}
+nav{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#4B4B5C}
+nav .brand{font-weight:800;font-size:1.1rem;color:#1F1B2E}
+nav .links a{margin-left:18px;color:#4B4B5C;text-decoration:none}
+.hero{text-align:center;padding:28px 0 8px}
+.hero h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;color:#1F1B2E;font-weight:900}
+.hero h1 span{color:#8B5CF6}
+.hero p{color:#4B4B5C;margin:12px 0 0}
+.panel{background:#8B5CF6;border-radius:24px;padding:28px;color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:20px}
+.panel .tag{font-size:.85rem;opacity:.9}
+.panel h2{font-size:1.9rem;margin:8px 0;line-height:1.2}
+.panel p{opacity:.92;margin:0 0 16px}
+.btn{display:inline-block;background:#111;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+.features{display:flex;gap:18px;justify-content:flex-end;font-size:.8rem;text-align:center;margin-bottom:16px}
+.card{background:#fff;color:#1F1B2E;border-radius:18px;padding:12px}
+.card img{width:100%;border-radius:12px;display:block}
+.card .name{font-weight:700;margin:8px 0 2px}
+.card .meta{font-size:.85rem;color:#6B6B7B}
+section.block{margin-top:28px}
+section.block h2{color:#1F1B2E;font-size:1.5rem;margin:0 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:#F5F2FC;border-radius:18px;padding:16px}
+.step img{width:100%;border-radius:12px;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:1.05rem}
+.step p{margin:0;color:#4B4B5C;font-size:.95rem}
+.safety{background:#F5F2FC;border-radius:18px;padding:16px;margin-top:28px;font-size:.95rem;color:#4B4B5C}
+footer{text-align:center;color:#6B6B7B;font-size:.85rem;margin-top:20px}
+@media(max-width:700px){.panel{grid-template-columns:1fr}.features{justify-content:center}nav .links{display:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>Start Strong at Home</h1>
-<p>Beginner home workouts, no gym needed</p>
-</header>
-<main>
-<section class="card">
+<div class="wrap">
+<nav>
+<span class="brand">Start Strong at Home</span>
+<span class="links"><a href="#plan">Plan</a><a href="#exercises">Exercises</a><a href="#safety">Safety</a></span>
+</nav>
+
+<div class="hero">
+<h1>Start Strong.<br><span>Move Better</span> at Home</h1>
+<p>Beginner home workouts with no gym and no equipment.</p>
+</div>
+
+<div class="panel" id="plan">
+<div>
+<div class="tag">✦ 4-Week Beginner Plan</div>
+<h2>Build a habit that sticks</h2>
+<p>About 20 minutes, three days a week. Five simple moves, two to three rounds, and a little more each week.</p>
+<a class="btn" href="#exercises">Start the plan →</a>
+<div class="features" style="margin-top:18px;justify-content:flex-start">
+<div>No gym</div><div>No equipment</div><div>Beginner friendly</div>
+</div>
+</div>
+<div class="card">
 <img src="images/stretch.jpg" alt="Seated forward stretch (illustrative, AI-generated)">
-<h2>Beginner Home Workout Plan for 4 Weeks</h2>
-<p>Starting a workout routine at home can feel awkward. This plan takes about 20 minutes, needs no equipment, and builds up slowly over four weeks.</p>
+<div class="name">Beginner Home Workout Plan</div>
+<div class="meta">4 weeks · 20 min · 3 days a week</div>
+</div>
+</div>
+
+<section class="block">
 <h2>What you need</h2>
 <ul>
 <li>A clear space about the size of a yoga mat</li>
@@ -33,8 +75,11 @@ footer{text-align:center;padding:20px;font-size:.9rem;color:#6B6B6B}
 <li>A chair or sturdy table for support</li>
 <li>A timer or phone to track your intervals</li>
 </ul>
+</section>
+
+<section class="block">
 <h2>How the plan works</h2>
-<p>Work out three days a week, with at least one rest day between sessions. Do each of the five exercises for 30 seconds, then rest for 30 seconds. Finish the circuit, rest for one minute, and repeat.</p>
+<p>Do each of the five exercises for 30 seconds, then rest for 30 seconds. Finish the circuit, rest for one minute, and repeat.</p>
 <ul>
 <li>Week 1: 2 rounds. Learn the moves and keep good form.</li>
 <li>Week 2: 2 rounds. Aim for smoother reps.</li>
@@ -42,36 +87,23 @@ footer{text-align:center;padding:20px;font-size:.9rem;color:#6B6B6B}
 <li>Week 4: 3 rounds. Hold each move a little longer.</li>
 </ul>
 </section>
-<section class="card">
-<h2>1. Chair squat</h2>
-<img src="images/chair-squat.jpg" alt="Chair squat (illustrative, AI-generated)">
-<p>Stand in front of a chair, feet about shoulder-width apart. Sit back toward the chair as if you're about to sit, then stand up again. Keep your chest up.</p>
+
+<section class="block" id="exercises">
+<h2>The five exercises</h2>
+<div class="steps">
+<div class="step"><img src="images/chair-squat.jpg" alt="Chair squat (illustrative, AI-generated)"><h3>1. Chair squat</h3><p>Stand in front of a chair, feet about shoulder-width apart. Sit back toward the chair, then stand up again. Keep your chest up.</p></div>
+<div class="step"><img src="images/wall-pushup.jpg" alt="Wall push-up (illustrative, AI-generated)"><h3>2. Wall push-up</h3><p>Hands on a wall at shoulder height, a step back. Bend your elbows and bring your chest toward the wall, then push back out.</p></div>
+<div class="step"><img src="images/glute-bridge.jpg" alt="Glute bridge (illustrative, AI-generated)"><h3>3. Glute bridge</h3><p>Lie on your back, knees bent, feet flat. Lift your hips into a straight line from knees to shoulders, then lower slowly.</p></div>
+<div class="step"><img src="images/bird-dog.jpg" alt="Bird dog (illustrative, AI-generated)"><h3>4. Bird dog</h3><p>On hands and knees, extend one arm forward and the opposite leg back. Hold for a moment, then switch sides.</p></div>
+<div class="step"><img src="images/standing-march.jpg" alt="Standing march (illustrative, AI-generated)"><h3>5. Standing march</h3><p>Stand tall and lift one knee toward your chest, then the other, at a steady pace. Swing your arms naturally.</p></div>
+</div>
 </section>
-<section class="card">
-<h2>2. Wall push-up</h2>
-<img src="images/wall-pushup.jpg" alt="Wall push-up (illustrative, AI-generated)">
-<p>Place your hands on a wall at shoulder height, a step back from it. Bend your elbows and bring your chest toward the wall, then push back out.</p>
+
+<section class="safety" id="safety">
+<strong>Safety first.</strong> If you have a health condition, have been inactive for a long time, or feel pain (not just muscle tiredness), stop and speak with a doctor before continuing. This plan is general information, not medical advice.
 </section>
-<section class="card">
-<h2>3. Glute bridge</h2>
-<img src="images/glute-bridge.jpg" alt="Glute bridge (illustrative, AI-generated)">
-<p>Lie on your back with your knees bent and feet flat. Lift your hips until your body forms a straight line from knees to shoulders, then lower slowly.</p>
-</section>
-<section class="card">
-<h2>4. Bird dog</h2>
-<img src="images/bird-dog.jpg" alt="Bird dog (illustrative, AI-generated)">
-<p>On hands and knees, extend one arm forward and the opposite leg back. Hold for a moment, then switch sides.</p>
-</section>
-<section class="card">
-<h2>5. Standing march</h2>
-<img src="images/standing-march.jpg" alt="Standing march (illustrative, AI-generated)">
-<p>Stand tall and lift one knee toward your chest, then the other, at a steady pace. Swing your arms naturally.</p>
-</section>
-<section class="card">
-<h2>Safety</h2>
-<p>If you have a health condition, have been inactive for a long time, or feel pain (not just muscle tiredness), stop and speak with a doctor before continuing. This plan is general information, not medical advice.</p>
-</section>
-</main>
-<footer>Images are illustrative and AI-generated. Contact: zakariahavana@gmail.com</footer>
+
+<footer>Images are illustrative and AI-generated · Contact: zakariahavana@gmail.com</footer>
+</div>
 </body>
 </html>
