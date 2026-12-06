@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Strong at Home</title>
-<meta name="description" content="Beginner home workouts and a simple healthy eating routine. No gym, no equipment.">
+<meta name="description" content="Beginner home workouts, a weight-level guide, and a simple eating routine. No gym needed.">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -17,7 +17,7 @@ a{color:inherit}
 .logo span{color:#7C4DFF}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:.95rem;color:#4A4560}
 .nav ul a{text-decoration:none}
-.btn{display:inline-block;background:#7C4DFF;color:#fff;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:0}
+.btn{display:inline-block;background:#7C4DFF;color:#fff;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:0;cursor:pointer}
 .btn.ghost{background:transparent;color:#7C4DFF;padding:11px 6px}
 .hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
 .badge{display:inline-block;border:1px solid #D9CCFF;color:#6A3FE0;background:#F1EBFF;padding:6px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
@@ -55,6 +55,14 @@ a{color:inherit}
 .week .n{font-size:.8rem;color:#7C4DFF;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .week h3{margin:8px 0 6px;font-size:1.1rem}
 .week p{margin:0;color:#4A4560;font-size:.92rem}
+.weightBox{background:#fff;border:1px solid #ECE8F6;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
+.weightBox label{display:block;font-weight:700;margin-bottom:8px}
+.weightBox select{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid #D9CCFF;background:#F7F5FC;color:#1B1830}
+.weightBox .hint{font-size:.88rem;color:#6B6585;margin-top:10px}
+.result{background:#F1EBFF;border-radius:18px;padding:20px}
+.result h3{margin:0 0 8px;color:#6A3FE0}
+.result ul{margin:0;padding-left:18px;color:#4A4560}
+.result .note{font-size:.85rem;color:#6B6585;margin-top:12px}
 .meals{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .meal{background:#F7F5FC;border-radius:18px;padding:20px}
 .meal h3{margin:0 0 8px;font-size:1.05rem;color:#6A3FE0}
@@ -73,7 +81,7 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 @media(max-width:860px){
 .hero{grid-template-columns:1fr}
 .feats,.weeks,.meals{grid-template-columns:repeat(2,1fr)}
-.plate{grid-template-columns:1fr}
+.plate,.weightBox{grid-template-columns:1fr}
 .nav ul{display:none}
 }
 @media(max-width:520px){.feats,.weeks,.meals,.stats{grid-template-columns:1fr}}
@@ -87,6 +95,7 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 <ul>
 <li><a href="#plan">Plan</a></li>
 <li><a href="#exercises">Workouts</a></li>
+<li><a href="#weights">Weights</a></li>
 <li><a href="#eating">Eating</a></li>
 <li><a href="#safety">Safety</a></li>
 </ul>
@@ -163,7 +172,35 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 </div>
 </section>
 
-<section class="section" id="weeks">
+<section class="section" id="weights">
+<div class="container">
+<h2>Choose your weight level.</h2>
+<p class="sub">Pick the level that fits you today. The advice below updates to match. Move up only when the current level feels comfortable with good form.</p>
+<div class="weightBox">
+<div>
+<label for="level">Your weight level</label>
+<select id="level" onchange="showLevel()">
+<option value="body">Bodyweight only (no weights)</option>
+<option value="light">Light (about 1–2 kg per hand)</option>
+<option value="medium">Medium (about 3–5 kg per hand)</option>
+<option value="heavy">Heavier (about 6–8 kg per hand)</option>
+</select>
+<p class="hint">Use a pair of water bottles, sand bags, or dumbbells. Never use anything that could slip or drop.</p>
+</div>
+<div class="result" id="levelResult">
+<h3>Bodyweight only</h3>
+<ul>
+<li>Do the workouts with no added weight.</li>
+<li>Choose the core five first, then add the extra five.</li>
+<li>Focus on slow, controlled reps and good form.</li>
+</ul>
+<p class="note">Good for your first week or two.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section alt">
 <div class="container">
 <h2>Week by week.</h2>
 <p class="sub">Each week adds a little more. Start with what feels comfortable and build up from there.</p>
@@ -176,7 +213,7 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 </div>
 </section>
 
-<section class="section alt" id="eating">
+<section class="section" id="eating">
 <div class="container">
 <h2>A simple eating routine.</h2>
 <p class="sub">Eat regular meals built around the plate method below. This is a general routine for healthy habits, not a diet with set targets.</p>
@@ -209,7 +246,7 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 </div>
 </section>
 
-<section class="section">
+<section class="section alt">
 <div class="container two" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
 <div class="box">
 <h3>What you need</h3>
@@ -243,5 +280,52 @@ If you have a health condition, have been inactive for a long time, or feel pain
 <footer>
 <div class="container">Images are illustrative and AI-generated · Contact: zakariahavana@gmail.com</div>
 </footer>
+
+<script>
+var LEVELS = {
+  body: {
+    title: "Bodyweight only",
+    items: [
+      "Do the workouts with no added weight.",
+      "Choose the core five first, then add the extra five.",
+      "Focus on slow, controlled reps and good form."
+    ],
+    note: "Good for your first week or two."
+  },
+  light: {
+    title: "Light (about 1–2 kg per hand)",
+    items: [
+      "Hold a light weight in each hand for the arm circles and standing march.",
+      "Keep the weight close to your body during squats and wall push-ups.",
+      "Stop if your form changes or your shoulders start to ache."
+    ],
+    note: "A good step up after two weeks of bodyweight work."
+  },
+  medium: {
+    title: "Medium (about 3–5 kg per hand)",
+    items: [
+      "Use the weight for squats and standing marches, not for planks or bird dogs.",
+      "Keep three to four seconds on the way down for every rep.",
+      "Drop back to a lighter weight if you cannot finish the last round with good form."
+    ],
+    note: "Only move up here when the light level feels easy."
+  },
+  heavy: {
+    title: "Heavier (about 6–8 kg per hand)",
+    items: [
+      "Use only for squats and arm circles. Skip the weight for planks and balance moves.",
+      "Take an extra rest of 60 seconds between rounds.",
+      "If you have a back, knee or shoulder problem, check with a doctor before using this level."
+    ],
+    note: "For people who have been training consistently for at least four weeks."
+  }
+};
+function showLevel() {
+  var key = document.getElementById("level").value;
+  var l = LEVELS[key];
+  var box = document.getElementById("levelResult");
+  box.innerHTML = "<h3>" + l.title + "</h3><ul>" + l.items.map(function(i){return "<li>" + i + "</li>";}).join("") + "</ul><p class=\"note\">" + l.note + "</p>";
+}
+</script>
 </body>
 </html>
