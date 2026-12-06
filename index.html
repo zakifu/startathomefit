@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Strong at Home</title>
-<meta name="description" content="A simple 4-week home workout plan for beginners. No gym, no equipment.">
+<meta name="description" content="Beginner home workouts and a simple healthy eating routine. No gym, no equipment.">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -49,16 +49,22 @@ a{color:inherit}
 .ex img{width:100%;border-radius:12px;display:block;margin-bottom:12px}
 .ex h3{margin:0 0 6px;font-size:1.05rem}
 .ex p{margin:0;color:#4A4560;font-size:.92rem}
+.ex .tag{display:inline-block;font-size:.75rem;color:#6A3FE0;background:#F1EBFF;border-radius:999px;padding:2px 10px;margin-bottom:8px}
 .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .week{border-radius:18px;padding:20px;background:#fff;border:1px solid #ECE8F6}
 .week .n{font-size:.8rem;color:#7C4DFF;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .week h3{margin:8px 0 6px;font-size:1.1rem}
 .week p{margin:0;color:#4A4560;font-size:.92rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.meals{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.meal{background:#F7F5FC;border-radius:18px;padding:20px}
+.meal h3{margin:0 0 8px;font-size:1.05rem;color:#6A3FE0}
+.meal ul{margin:0;padding-left:18px;color:#4A4560;font-size:.95rem}
+.plate{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
 .box{background:#fff;border:1px solid #ECE8F6;border-radius:18px;padding:22px}
 .box h3{margin:0 0 10px}
 .box ul{margin:0;padding-left:18px;color:#4A4560}
 .safety{background:#1B1830;color:#EDE9F8;border-radius:18px;padding:22px;font-size:.95rem}
+.safety h3{margin:0 0 10px;color:#fff}
 .cta{background:linear-gradient(135deg,#7C4DFF,#5B2FD8);color:#fff;border-radius:28px;padding:40px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta h2{margin:0;color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15}
 .cta p{margin:8px 0 0;opacity:.92}
@@ -66,11 +72,11 @@ a{color:inherit}
 footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 @media(max-width:860px){
 .hero{grid-template-columns:1fr}
-.feats,.weeks{grid-template-columns:repeat(2,1fr)}
-.two{grid-template-columns:1fr}
+.feats,.weeks,.meals{grid-template-columns:repeat(2,1fr)}
+.plate{grid-template-columns:1fr}
 .nav ul{display:none}
 }
-@media(max-width:520px){.feats,.weeks,.stats{grid-template-columns:1fr}}
+@media(max-width:520px){.feats,.weeks,.meals,.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -80,8 +86,8 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 <a class="logo" href="#top">Start <span>Strong</span> at Home</a>
 <ul>
 <li><a href="#plan">Plan</a></li>
-<li><a href="#exercises">Exercises</a></li>
-<li><a href="#weeks">Progression</a></li>
+<li><a href="#exercises">Workouts</a></li>
+<li><a href="#eating">Eating</a></li>
 <li><a href="#safety">Safety</a></li>
 </ul>
 <a class="btn" href="#exercises">Start the plan</a>
@@ -94,10 +100,10 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 <div>
 <span class="badge">Beginner home workouts</span>
 <h1>Start strong.<span class="accent">Move better at home.</span></h1>
-<p class="lead">A simple 4-week plan you can do in your living room. About 20 minutes, three days a week, five beginner-friendly moves, no gym and no equipment.</p>
+<p class="lead">A simple 4-week plan you can do in your living room. About 20 minutes, three days a week, plus an easy eating routine to support your energy.</p>
 <div class="actions">
-<a class="btn" href="#exercises">See the five exercises</a>
-<a class="btn ghost" href="#weeks">View the progression →</a>
+<a class="btn" href="#exercises">See the workouts</a>
+<a class="btn ghost" href="#eating">View the eating routine →</a>
 </div>
 <p class="proof">Start slow, build up, and stop if anything hurts.</p>
 </div>
@@ -106,13 +112,13 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 <div class="stats">
 <div class="stat"><b>20 min</b><span>per session</span></div>
 <div class="stat"><b>3 days</b><span>a week</span></div>
-<div class="stat"><b>5 moves</b><span>no equipment</span></div>
+<div class="stat"><b>10 moves</b><span>no equipment</span></div>
 </div>
 </div>
 </section>
 
 <section class="trust">
-<p>Built for beginners who want to start moving at home</p>
+<p>Built for beginners who want to start moving and eating better at home</p>
 <ul>
 <li>No gym</li><li>No equipment</li><li>Beginner friendly</li><li>Four weeks</li><li>Safety first</li>
 </ul>
@@ -122,26 +128,37 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 <section class="section" id="plan">
 <div class="container">
 <h2>Everything you need to start.</h2>
-<p class="sub">The plan is built around short sessions and simple moves, so you can keep it up on busy days too.</p>
+<p class="sub">Short sessions, simple moves, and a steady routine you can keep up on busy days.</p>
 <div class="feats">
 <div class="feat"><div class="ico">1</div><h3>Short sessions</h3><p>About 20 minutes, three days a week, with at least one rest day between.</p></div>
-<div class="feat"><div class="ico">2</div><h3>Simple moves</h3><p>Five exercises you can learn in one session, with clear steps for each.</p></div>
+<div class="feat"><div class="ico">2</div><h3>Simple moves</h3><p>Five beginner moves plus five more for variety, each with clear steps.</p></div>
 <div class="feat"><div class="ico">3</div><h3>Gradual build</h3><p>More rounds each week, so the difficulty rises at a pace your body can handle.</p></div>
-<div class="feat"><div class="ico">4</div><h3>Stay safe</h3><p>Clear form tips and a reminder to speak with a doctor if you have a health concern.</p></div>
+<div class="feat"><div class="ico">4</div><h3>Eat simply</h3><p>A balanced plate, regular meals and water, with no complicated rules.</p></div>
 </div>
 </div>
 </section>
 
 <section class="section alt" id="exercises">
 <div class="container">
-<h2>The five exercises.</h2>
-<p class="sub">Do each move for 30 seconds, then rest for 30 seconds. Finish the circuit, rest for one minute, and repeat.</p>
-<div class="exGrid">
+<h2>The workouts.</h2>
+<p class="sub">Start with the core five. When they feel easy, add the extra five for variety. Do each move for 30 seconds, then rest for 30 seconds.</p>
+
+<h3 style="margin:0 0 14px">Core five</h3>
+<div class="exGrid" style="margin-bottom:36px">
 <div class="ex"><img src="images/chair-squat.jpg" alt="Chair squat (illustrative, AI-generated)"><h3>1. Chair squat</h3><p>Stand in front of a chair, feet about shoulder-width apart. Sit back toward the chair, then stand up again. Keep your chest up.</p></div>
 <div class="ex"><img src="images/wall-pushup.jpg" alt="Wall push-up (illustrative, AI-generated)"><h3>2. Wall push-up</h3><p>Hands on a wall at shoulder height, a step back. Bend your elbows and bring your chest toward the wall, then push back out.</p></div>
 <div class="ex"><img src="images/glute-bridge.jpg" alt="Glute bridge (illustrative, AI-generated)"><h3>3. Glute bridge</h3><p>Lie on your back, knees bent, feet flat. Lift your hips into a straight line from knees to shoulders, then lower slowly.</p></div>
 <div class="ex"><img src="images/bird-dog.jpg" alt="Bird dog (illustrative, AI-generated)"><h3>4. Bird dog</h3><p>On hands and knees, extend one arm forward and the opposite leg back. Hold for a moment, then switch sides.</p></div>
 <div class="ex"><img src="images/standing-march.jpg" alt="Standing march (illustrative, AI-generated)"><h3>5. Standing march</h3><p>Stand tall and lift one knee toward your chest, then the other, at a steady pace. Swing your arms naturally.</p></div>
+</div>
+
+<h3 style="margin:0 0 14px">Extra five</h3>
+<div class="exGrid">
+<div class="ex"><span class="tag">Legs</span><h3>6. Standing calf raise</h3><p>Hold a chair for balance. Rise up onto the balls of your feet, pause for a second, then lower slowly.</p></div>
+<div class="ex"><span class="tag">Core</span><h3>7. Knee plank</h3><p>On your forearms and knees, keep your body in a straight line from head to knees. Hold, breathing steadily.</p></div>
+<div class="ex"><span class="tag">Arms</span><h3>8. Arm circles</h3><p>Stand tall, arms out to the sides. Make small circles forward for 15 seconds, then backward for 15 seconds.</p></div>
+<div class="ex"><span class="tag">Balance</span><h3>9. Single-leg stand</h3><p>Stand near a wall or chair. Lift one foot an inch off the floor and hold for 20 seconds, then switch.</p></div>
+<div class="ex"><span class="tag">Cardio</span><h3>10. Step touch</h3><p>Step your right foot out to the side, bring your left foot to meet it, then step back. Move at an easy, steady pace.</p></div>
 </div>
 </div>
 </section>
@@ -151,16 +168,49 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 <h2>Week by week.</h2>
 <p class="sub">Each week adds a little more. Start with what feels comfortable and build up from there.</p>
 <div class="weeks">
-<div class="week"><div class="n">Week 1</div><h3>Learn the moves</h3><p>2 rounds. Focus on good form.</p></div>
-<div class="week"><div class="n">Week 2</div><h3>Smoother reps</h3><p>2 rounds. Aim for controlled movement.</p></div>
-<div class="week"><div class="n">Week 3</div><h3>Add a round</h3><p>3 rounds. Keep your pace steady.</p></div>
+<div class="week"><div class="n">Week 1</div><h3>Learn the moves</h3><p>2 rounds of the core five. Focus on good form.</p></div>
+<div class="week"><div class="n">Week 2</div><h3>Smoother reps</h3><p>2 rounds of the core five. Aim for controlled movement.</p></div>
+<div class="week"><div class="n">Week 3</div><h3>Add a round</h3><p>3 rounds. Mix in one or two extra moves.</p></div>
 <div class="week"><div class="n">Week 4</div><h3>Hold longer</h3><p>3 rounds. Hold each move a little longer.</p></div>
 </div>
 </div>
 </section>
 
-<section class="section alt">
-<div class="container two">
+<section class="section alt" id="eating">
+<div class="container">
+<h2>A simple eating routine.</h2>
+<p class="sub">Eat regular meals built around the plate method below. This is a general routine for healthy habits, not a diet with set targets.</p>
+<div class="meals">
+<div class="meal"><h3>Breakfast</h3><ul><li>Oats or wholegrain bread</li><li>Eggs, yogurt or beans</li><li>A piece of fruit</li></ul></div>
+<div class="meal"><h3>Lunch</h3><ul><li>Half the plate vegetables</li><li>A quarter lean protein</li><li>A quarter wholegrain carbs</li></ul></div>
+<div class="meal"><h3>Dinner</h3><ul><li>Fish, chicken, lentils or tofu</li><li>Vegetables with a little olive oil</li><li>Keep portions moderate</li></ul></div>
+<div class="meal"><h3>Snacks</h3><ul><li>Fruit, nuts or plain yogurt</li><li>Vegetable sticks</li><li>Water instead of sugary drinks</li></ul></div>
+</div>
+<div class="plate">
+<div class="box">
+<h3>The plate method</h3>
+<ul>
+<li>Half vegetables or salad</li>
+<li>A quarter lean protein</li>
+<li>A quarter wholegrain carbs</li>
+<li>A thumb of healthy fat, such as olive oil or nuts</li>
+</ul>
+</div>
+<div class="box">
+<h3>Daily habits</h3>
+<ul>
+<li>Drink water through the day</li>
+<li>Eat at regular times rather than skipping meals</li>
+<li>Limit sugary drinks, sweets and fried food</li>
+<li>Eat slowly and stop when you feel comfortably full</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container two" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
 <div class="box">
 <h3>What you need</h3>
 <ul>
@@ -171,8 +221,8 @@ footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
 </ul>
 </div>
 <div class="safety" id="safety">
-<h3 style="margin:0 0 10px;color:#fff">Safety first</h3>
-If you have a health condition, have been inactive for a long time, or feel pain (not just muscle tiredness), stop and speak with a doctor before continuing. This plan is general information, not medical advice.
+<h3>Safety first</h3>
+If you have a health condition, have been inactive for a long time, or feel pain (not just muscle tiredness), stop and speak with a doctor before continuing. If you have a condition that affects your diet, such as diabetes or allergies, ask a doctor or dietitian before changing how you eat. This plan is general information, not medical advice.
 </div>
 </div>
 </section>
@@ -182,7 +232,7 @@ If you have a health condition, have been inactive for a long time, or feel pain
 <div class="cta">
 <div>
 <h2>Start week one today.</h2>
-<p>Three short sessions a week, no equipment, and you can start in your living room.</p>
+<p>Three short sessions a week, a simple plate at each meal, and no equipment needed.</p>
 </div>
 <a class="btn" href="#exercises">Start the plan →</a>
 </div>
