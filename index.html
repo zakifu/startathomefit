@@ -7,103 +7,195 @@
 <meta name="description" content="A simple 4-week home workout plan for beginners. No gym, no equipment.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#EEEAF6;color:#1F1B2E;line-height:1.6}
-.wrap{max-width:1000px;margin:24px auto;background:#fff;border-radius:28px;padding:24px;box-shadow:0 10px 40px rgba(90,60,160,.12)}
-nav{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#4B4B5C}
-nav .brand{font-weight:800;font-size:1.1rem;color:#1F1B2E}
-nav .links a{margin-left:18px;color:#4B4B5C;text-decoration:none}
-.hero{text-align:center;padding:28px 0 8px}
-.hero h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;color:#1F1B2E;font-weight:900}
-.hero h1 span{color:#8B5CF6}
-.hero p{color:#4B4B5C;margin:12px 0 0}
-.panel{background:#8B5CF6;border-radius:24px;padding:28px;color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:20px}
-.panel .tag{font-size:.85rem;opacity:.9}
-.panel h2{font-size:1.9rem;margin:8px 0;line-height:1.2}
-.panel p{opacity:.92;margin:0 0 16px}
-.btn{display:inline-block;background:#111;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
-.features{display:flex;gap:18px;justify-content:flex-end;font-size:.8rem;text-align:center;margin-bottom:16px}
-.card{background:#fff;color:#1F1B2E;border-radius:18px;padding:12px}
-.card img{width:100%;border-radius:12px;display:block}
-.card .name{font-weight:700;margin:8px 0 2px}
-.card .meta{font-size:.85rem;color:#6B6B7B}
-section.block{margin-top:28px}
-section.block h2{color:#1F1B2E;font-size:1.5rem;margin:0 0 8px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{background:#F5F2FC;border-radius:18px;padding:16px}
-.step img{width:100%;border-radius:12px;margin-bottom:10px}
-.step h3{margin:0 0 6px;font-size:1.05rem}
-.step p{margin:0;color:#4B4B5C;font-size:.95rem}
-.safety{background:#F5F2FC;border-radius:18px;padding:16px;margin-top:28px;font-size:.95rem;color:#4B4B5C}
-footer{text-align:center;color:#6B6B7B;font-size:.85rem;margin-top:20px}
-@media(max-width:700px){.panel{grid-template-columns:1fr}.features{justify-content:center}nav .links{display:none}}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#F7F5FC;color:#1B1830;line-height:1.6}
+a{color:inherit}
+.container{max-width:1080px;margin:0 auto;padding:0 20px}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ECE8F6}
+.nav .container{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:1.1rem;text-decoration:none;color:#1B1830}
+.logo span{color:#7C4DFF}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:.95rem;color:#4A4560}
+.nav ul a{text-decoration:none}
+.btn{display:inline-block;background:#7C4DFF;color:#fff;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:0}
+.btn.dark{background:#111}
+.btn.ghost{background:transparent;color:#7C4DFF;padding:11px 6px}
+/* hero */
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.badge{display:inline-block;border:1px solid #D9CCFF;color:#6A3FE0;background:#F1EBFF;padding:6px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2.4rem,5.4vw,3.8rem);line-height:1.06;margin:18px 0 0;color:#1B1830}
+.hero h1 .accent{color:#7C4DFF;display:block}
+.hero p.lead{font-size:1.05rem;color:#4A4560;max-width:460px;margin:18px 0 0}
+.hero .actions{display:flex;gap:14px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.hero .proof{margin-top:22px;font-size:.9rem;color:#6B6585}
+.heroCard{background:linear-gradient(160deg,#EDE6FF,#F7F5FC);border-radius:28px;padding:28px;position:relative}
+.heroCard img{width:100%;border-radius:18px;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-30px;position:relative}
+.stat{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 8px 24px rgba(60,30,130,.08)}
+.stat b{display:block;font-size:1.6rem;color:#1B1830}
+.stat span{font-size:.85rem;color:#6B6585}
+/* sections */
+.section{padding:64px 0}
+.section.alt{background:#fff;border-top:1px solid #ECE8F6;border-bottom:1px solid #ECE8F6}
+.section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:0 0 10px;line-height:1.15}
+.section .sub{color:#4A4560;margin:0 0 32px;max-width:620px}
+.trust{background:#fff;border-radius:18px;border:1px solid #ECE8F6;padding:22px;text-align:center}
+.trust p{margin:0 0 12px;color:#6B6585;font-size:.9rem}
+.trust ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin:0;padding:0;color:#4A4560;font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feat{text-align:left;padding:20px;border-radius:18px;background:#F7F5FC}
+.feat .ico{width:44px;height:44px;border-radius:50%;background:#E4DAFF;color:#6A3FE0;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
+.feat h3{margin:0 0 6px;font-size:1.05rem}
+.feat p{margin:0;color:#4A4560;font-size:.92rem}
+.exGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.ex{background:#fff;border:1px solid #ECE8F6;border-radius:18px;padding:14px}
+.ex img{width:100%;border-radius:12px;display:block;margin-bottom:12px}
+.ex h3{margin:0 0 6px;font-size:1.05rem}
+.ex p{margin:0;color:#4A4560;font-size:.92rem}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.week{border-radius:18px;padding:20px;background:#fff;border:1px solid #ECE8F6}
+.week .n{font-size:.8rem;color:#7C4DFF;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.week h3{margin:8px 0 6px;font-size:1.1rem}
+.week p{margin:0;color:#4A4560;font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid #ECE8F6;border-radius:18px;padding:22px}
+.box h3{margin:0 0 10px}
+.box ul{margin:0;padding-left:18px;color:#4A4560}
+.safety{background:#1B1830;color:#EDE9F8;border-radius:18px;padding:22px;font-size:.95rem}
+.cta{background:linear-gradient(135deg,#7C4DFF,#5B2FD8);color:#fff;border-radius:28px;padding:40px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0;color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15}
+.cta p{margin:8px 0 0;opacity:.92}
+.cta .btn{background:#fff;color:#4A1FC8}
+footer{padding:32px 0;color:#6B6585;font-size:.85rem;text-align:center}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}
+.feats,.weeks{grid-template-columns:repeat(2,1fr)}
+.two{grid-template-columns:1fr}
+.nav ul{display:none}
+}
+@media(max-width:520px){.feats,.weeks,.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
-<span class="brand">Start Strong at Home</span>
-<span class="links"><a href="#plan">Plan</a><a href="#exercises">Exercises</a><a href="#safety">Safety</a></span>
-</nav>
 
-<div class="hero">
-<h1>Start Strong.<br><span>Move Better</span> at Home</h1>
-<p>Beginner home workouts with no gym and no equipment.</p>
+<header class="nav">
+<div class="container">
+<a class="logo" href="#top">Start <span>Strong</span> at Home</a>
+<ul>
+<li><a href="#plan">Plan</a></li>
+<li><a href="#exercises">Exercises</a></li>
+<li><a href="#weeks">Progression</a></li>
+<li><a href="#safety">Safety</a></li>
+</ul>
+<a class="btn" href="#exercises">Start the plan</a>
 </div>
+</header>
 
-<div class="panel" id="plan">
+<main id="top">
+<div class="container">
+<section class="hero">
 <div>
-<div class="tag">✦ 4-Week Beginner Plan</div>
-<h2>Build a habit that sticks</h2>
-<p>About 20 minutes, three days a week. Five simple moves, two to three rounds, and a little more each week.</p>
-<a class="btn" href="#exercises">Start the plan →</a>
-<div class="features" style="margin-top:18px;justify-content:flex-start">
-<div>No gym</div><div>No equipment</div><div>Beginner friendly</div>
+<span class="badge">Beginner home workouts</span>
+<h1>Start strong.<span class="accent">Move better at home.</span></h1>
+<p class="lead">A simple 4-week plan you can do in your living room. About 20 minutes, three days a week, five beginner-friendly moves, no gym and no equipment.</p>
+<div class="actions">
+<a class="btn" href="#exercises">See the five exercises</a>
+<a class="btn ghost" href="#weeks">View the progression →</a>
 </div>
+<p class="proof">Start slow, build up, and stop if anything hurts.</p>
 </div>
-<div class="card">
+<div class="heroCard">
 <img src="images/stretch.jpg" alt="Seated forward stretch (illustrative, AI-generated)">
-<div class="name">Beginner Home Workout Plan</div>
-<div class="meta">4 weeks · 20 min · 3 days a week</div>
+<div class="stats">
+<div class="stat"><b>20 min</b><span>per session</span></div>
+<div class="stat"><b>3 days</b><span>a week</span></div>
+<div class="stat"><b>5 moves</b><span>no equipment</span></div>
 </div>
+</div>
+</section>
+
+<section class="trust">
+<p>Built for beginners who want to start moving at home</p>
+<ul>
+<li>No gym</li><li>No equipment</li><li>Beginner friendly</li><li>Four weeks</li><li>Safety first</li>
+</ul>
+</section>
 </div>
 
-<section class="block">
-<h2>What you need</h2>
+<section class="section" id="plan">
+<div class="container">
+<h2>Everything you need to start.</h2>
+<p class="sub">The plan is built around short sessions and simple moves, so you can keep it up on busy days too.</p>
+<div class="feats">
+<div class="feat"><div class="ico">1</div><h3>Short sessions</h3><p>About 20 minutes, three days a week, with at least one rest day between.</p></div>
+<div class="feat"><div class="ico">2</div><h3>Simple moves</h3><p>Five exercises you can learn in one session, with clear steps for each.</p></div>
+<div class="feat"><div class="ico">3</div><h3>Gradual build</h3><p>More rounds each week, so the difficulty rises at a pace your body can handle.</p></div>
+<div class="feat"><div class="ico">4</div><h3>Stay safe</h3><p>Clear form tips and a reminder to speak with a doctor if you have a health concern.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="exercises">
+<div class="container">
+<h2>The five exercises.</h2>
+<p class="sub">Do each move for 30 seconds, then rest for 30 seconds. Finish the circuit, rest for one minute, and repeat.</p>
+<div class="exGrid">
+<div class="ex"><img src="images/chair-squat.jpg" alt="Chair squat (illustrative, AI-generated)"><h3>1. Chair squat</h3><p>Stand in front of a chair, feet about shoulder-width apart. Sit back toward the chair, then stand up again. Keep your chest up.</p></div>
+<div class="ex"><img src="images/wall-pushup.jpg" alt="Wall push-up (illustrative, AI-generated)"><h3>2. Wall push-up</h3><p>Hands on a wall at shoulder height, a step back. Bend your elbows and bring your chest toward the wall, then push back out.</p></div>
+<div class="ex"><img src="images/glute-bridge.jpg" alt="Glute bridge (illustrative, AI-generated)"><h3>3. Glute bridge</h3><p>Lie on your back, knees bent, feet flat. Lift your hips into a straight line from knees to shoulders, then lower slowly.</p></div>
+<div class="ex"><img src="images/bird-dog.jpg" alt="Bird dog (illustrative, AI-generated)"><h3>4. Bird dog</h3><p>On hands and knees, extend one arm forward and the opposite leg back. Hold for a moment, then switch sides.</p></div>
+<div class="ex"><img src="images/standing-march.jpg" alt="Standing march (illustrative, AI-generated)"><h3>5. Standing march</h3><p>Stand tall and lift one knee toward your chest, then the other, at a steady pace. Swing your arms naturally.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="weeks">
+<div class="container">
+<h2>Week by week.</h2>
+<p class="sub">Each week adds a little more. Start with what feels comfortable and build up from there.</p>
+<div class="weeks">
+<div class="week"><div class="n">Week 1</div><h3>Learn the moves</h3><p>2 rounds. Focus on good form.</p></div>
+<div class="week"><div class="n">Week 2</div><h3>Smoother reps</h3><p>2 rounds. Aim for controlled movement.</p></div>
+<div class="week"><div class="n">Week 3</div><h3>Add a round</h3><p>3 rounds. Keep your pace steady.</p></div>
+<div class="week"><div class="n">Week 4</div><h3>Hold longer</h3><p>3 rounds. Hold each move a little longer.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container two">
+<div class="box">
+<h3>What you need</h3>
 <ul>
 <li>A clear space about the size of a yoga mat</li>
 <li>Comfortable clothes and shoes, or bare feet on a non-slip floor</li>
 <li>A chair or sturdy table for support</li>
 <li>A timer or phone to track your intervals</li>
 </ul>
-</section>
-
-<section class="block">
-<h2>How the plan works</h2>
-<p>Do each of the five exercises for 30 seconds, then rest for 30 seconds. Finish the circuit, rest for one minute, and repeat.</p>
-<ul>
-<li>Week 1: 2 rounds. Learn the moves and keep good form.</li>
-<li>Week 2: 2 rounds. Aim for smoother reps.</li>
-<li>Week 3: 3 rounds. Add a third round.</li>
-<li>Week 4: 3 rounds. Hold each move a little longer.</li>
-</ul>
-</section>
-
-<section class="block" id="exercises">
-<h2>The five exercises</h2>
-<div class="steps">
-<div class="step"><img src="images/chair-squat.jpg" alt="Chair squat (illustrative, AI-generated)"><h3>1. Chair squat</h3><p>Stand in front of a chair, feet about shoulder-width apart. Sit back toward the chair, then stand up again. Keep your chest up.</p></div>
-<div class="step"><img src="images/wall-pushup.jpg" alt="Wall push-up (illustrative, AI-generated)"><h3>2. Wall push-up</h3><p>Hands on a wall at shoulder height, a step back. Bend your elbows and bring your chest toward the wall, then push back out.</p></div>
-<div class="step"><img src="images/glute-bridge.jpg" alt="Glute bridge (illustrative, AI-generated)"><h3>3. Glute bridge</h3><p>Lie on your back, knees bent, feet flat. Lift your hips into a straight line from knees to shoulders, then lower slowly.</p></div>
-<div class="step"><img src="images/bird-dog.jpg" alt="Bird dog (illustrative, AI-generated)"><h3>4. Bird dog</h3><p>On hands and knees, extend one arm forward and the opposite leg back. Hold for a moment, then switch sides.</p></div>
-<div class="step"><img src="images/standing-march.jpg" alt="Standing march (illustrative, AI-generated)"><h3>5. Standing march</h3><p>Stand tall and lift one knee toward your chest, then the other, at a steady pace. Swing your arms naturally.</p></div>
+</div>
+<div class="safety" id="safety">
+<h3 style="margin:0 0 10px;color:#fff">Safety first</h3>
+If you have a health condition, have been inactive for a long time, or feel pain (not just muscle tiredness), stop and speak with a doctor before continuing. This plan is general information, not medical advice.
+</div>
 </div>
 </section>
 
-<section class="safety" id="safety">
-<strong>Safety first.</strong> If you have a health condition, have been inactive for a long time, or feel pain (not just muscle tiredness), stop and speak with a doctor before continuing. This plan is general information, not medical advice.
-</section>
-
-<footer>Images are illustrative and AI-generated · Contact: zakariahavana@gmail.com</footer>
+<section class="section">
+<div class="container">
+<div class="cta">
+<div>
+<h2>Start week one today.</h2>
+<p>Three short sessions a week, no equipment, and you can start in your living room.</p>
 </div>
+<a class="btn" href="#exercises">Start the plan →</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">Images are illustrative and AI-generated · Contact: zakariahavana@gmail.com</div>
+</footer>
 </body>
 </html>
